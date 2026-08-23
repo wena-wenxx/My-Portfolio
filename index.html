@@ -2,875 +2,1106 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Wena Rose N. Contiga | Virtual Assistant Portfolio</title>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Wena Rose N. Contiga - Virtual Assistant, Digital Content Creator, Multimedia Editor, Frontend Developer, and AI Enthusiast."
+    >
+
+    <meta
+        name="keywords"
+        content="Virtual Assistant, Digital Content Creator, Multimedia Editor, Frontend Developer, AI, GHL, Scriptwriting, VEED, Web Development"
+    >
+
+    <meta name="author" content="Wena Rose N. Contiga">
+
+    <title>
+        Wena Rose N. Contiga | Virtual Assistant & Digital Specialist
+    </title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
 
     <!-- Font Awesome -->
     <link
         rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     >
 
-    <!-- Google Font -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
-
-    <!-- Your CSS -->
-    <link rel="stylesheet" href="styles.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="dark-theme">
+<body>
 
-    <!-- =====================================
-         NAVIGATION
-    ====================================== -->
+<!-- =========================================================
+     LOADING SCREEN
+========================================================= -->
 
-    <header class="header">
-        <div class="container">
+<div class="loader" id="loader">
 
-            <nav class="navbar">
+    <div class="loader-content">
 
-                <a href="#home" class="logo">
-                    Wena Rose
-                </a>
+        <div class="loader-logo">
+            W
+        </div>
 
-                <ul class="nav-links" id="navLinks">
+        <div class="loader-line">
+            <span></span>
+        </div>
 
-                    <li>
-                        <a href="#home" class="nav-link">Home</a>
-                    </li>
+        <p>
+            Loading portfolio...
+        </p>
 
-                    <li>
-                        <a href="#about" class="nav-link">About</a>
-                    </li>
+    </div>
 
-                    <li>
-                        <a href="#experience" class="nav-link">Experience</a>
-                    </li>
+</div>
 
-                    <li>
-                        <a href="#skills" class="nav-link">Skills</a>
-                    </li>
 
-                    <li>
-                        <a href="#portfolio" class="nav-link">Portfolio</a>
-                    </li>
+<!-- =========================================================
+     NAVIGATION
+========================================================= -->
 
-                    <li>
-                        <a href="#projects" class="nav-link">Projects</a>
-                    </li>
+<header class="header">
 
-                    <li>
-                        <a href="#contact" class="nav-link">Contact</a>
-                    </li>
+    <nav class="navbar">
 
-                    <li>
-                        <button
-                            class="theme-toggle"
-                            id="themeToggle"
-                            aria-label="Toggle theme"
-                        >
-                            <i class="fas fa-sun"></i>
-                        </button>
-                    </li>
+        <a href="#home" class="logo">
+            W<span>.</span>
+        </a>
 
-                </ul>
+        <div class="nav-links" id="navLinks">
 
-                <button
-                    class="mobile-menu-icon"
-                    id="mobileMenu"
-                    aria-label="Open menu"
-                >
-                    <i class="fas fa-bars"></i>
-                </button>
+            <a href="#home" class="nav-link active">
+                Home
+            </a>
 
-            </nav>
+            <a href="#about" class="nav-link">
+                About
+            </a>
+
+            <a href="#skills" class="nav-link">
+                Skills
+            </a>
+
+            <a href="#experience" class="nav-link">
+                Experience
+            </a>
+
+            <a href="#portfolio" class="nav-link">
+                Portfolio
+            </a>
+
+            <a href="#contact" class="nav-link">
+                Contact
+            </a>
 
         </div>
-    </header>
+
+        <a
+            href="#contact"
+            class="nav-button"
+        >
+            Let's Work Together
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation"
+        >
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+    </nav>
+
+</header>
 
 
-    <!-- =====================================
-         HERO
-    ====================================== -->
+<!-- =========================================================
+     HERO
+========================================================= -->
 
-    <main>
+<section class="hero section" id="home">
 
-        <section class="hero-section" id="home">
+    <div class="hero-background">
 
-            <div class="container">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
 
-                <div class="hero-content">
+    </div>
 
-                    <span class="greeting">
-                        Hello, I'm
+    <div class="container hero-container">
+
+        <div class="hero-content reveal">
+
+            <div class="availability">
+
+                <span class="availability-dot"></span>
+
+                Available for freelance & remote opportunities
+
+            </div>
+
+            <p class="hero-small-title">
+                HELLO, I'M
+            </p>
+
+            <h1>
+                Wena Rose
+                <span>N. Contiga</span>
+            </h1>
+
+            <h2>
+                Virtual Assistant
+                <span>& Digital Specialist</span>
+            </h2>
+
+            <p class="hero-description">
+
+                I help businesses stay organized, productive, and
+                digitally engaging through reliable virtual assistance,
+                content creation, multimedia editing, web development,
+                and AI-powered solutions.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a
+                    href="#portfolio"
+                    class="btn btn-primary"
+                >
+                    View My Work
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a
+                    href="#contact"
+                    class="btn btn-outline"
+                >
+                    Hire Me
+                </a>
+
+            </div>
+
+            <div class="hero-socials">
+
+                <a
+                    href="#"
+                    aria-label="Facebook"
+                >
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a
+                    href="#"
+                    aria-label="Instagram"
+                >
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a
+                    href="#"
+                    aria-label="LinkedIn"
+                >
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+
+                <a
+                    href="#"
+                    aria-label="GitHub"
+                >
+                    <i class="fa-brands fa-github"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-visual reveal">
+
+            <div class="hero-card">
+
+                <div class="hero-card-top">
+
+                    <span>
+                        DIGITAL SPECIALIST
                     </span>
 
-                    <h1>
-                        Wena Rose N. Contiga
-                    </h1>
+                    <i class="fa-solid fa-sparkles"></i>
 
-                    <h2 class="hero-role">
-                        Virtual Assistant • Digital Content Creator • IT Student
-                    </h2>
+                </div>
 
-                    <p class="objective-text">
-                        A detail-oriented and adaptable Virtual Assistant with
-                        experience in administrative support, digital content
-                        creation, multimedia editing, scriptwriting, GoHighLevel
-                        basics and automations, AI-assisted workflows, and
-                        frontend development.
-                    </p>
+                <div class="profile-circle">
 
-                    <div class="hero-buttons">
+                    <img
+                        src="wen.png"
+                        alt="Wena Rose N. Contiga"
+                    >
 
-                        <a href="#contact" class="btn primary-btn">
-                            <i class="fas fa-paper-plane"></i>
-                            Hire Me
-                        </a>
+                </div>
 
-                        <a href="#portfolio" class="btn secondary-btn">
-                            <i class="fas fa-folder-open"></i>
-                            View My Work
-                        </a>
+                <div class="hero-card-bottom">
 
+                    <div>
+                        <strong>
+                            VA
+                        </strong>
+
+                        <small>
+                            Support
+                        </small>
                     </div>
 
-                    <div class="hero-highlights">
+                    <div>
+                        <strong>
+                            AI
+                        </strong>
 
-                        <div class="hero-highlight">
-                            <i class="fas fa-check"></i>
-                            Virtual Assistance
-                        </div>
+                        <small>
+                            Tools
+                        </small>
+                    </div>
 
-                        <div class="hero-highlight">
-                            <i class="fas fa-check"></i>
-                            Content Creation
-                        </div>
+                    <div>
+                        <strong>
+                            WEB
+                        </strong>
 
-                        <div class="hero-highlight">
-                            <i class="fas fa-check"></i>
-                            Multimedia Editing
-                        </div>
-
-                        <div class="hero-highlight">
-                            <i class="fas fa-check"></i>
-                            AI-Assisted Workflows
-                        </div>
-
+                        <small>
+                            Development
+                        </small>
                     </div>
 
                 </div>
 
             </div>
 
-        </section>
+            <div class="floating-card card-one">
 
+                <i class="fa-solid fa-laptop"></i>
 
-        <!-- =====================================
-             ABOUT
-        ====================================== -->
+                <div>
+                    <strong>
+                        Virtual Assistance
+                    </strong>
 
-        <section class="section about-section" id="about">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <span class="section-label">
-                        ABOUT ME
-                    </span>
-
-                    <h2 class="section-title">
-                        Who I Am
-                    </h2>
-
+                    <small>
+                        Admin & Digital Support
+                    </small>
                 </div>
 
-                <div class="about-grid">
+            </div>
 
-                    <div class="about-image-wrapper">
+            <div class="floating-card card-two">
 
-                        <div class="image-frame">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
 
-                            <img
-                                src="wen.png"
-                                alt="Wena Rose N. Contiga"
-                                class="profile-img"
-                            >
+                <div>
+                    <strong>
+                        AI + Creativity
+                    </strong>
 
-                        </div>
+                    <small>
+                        Content & Multimedia
+                    </small>
+                </div>
 
-                    </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 
 
-                    <div class="about-content">
+<!-- =========================================================
+     ABOUT
+========================================================= -->
 
-                        <h3>
-                            Virtual Assistant & Digital Content Creator
-                        </h3>
+<section class="about section" id="about">
 
-                        <p>
-                            I am a dedicated, detail-oriented, and adaptable
-                            Virtual Assistant with a background in Information
-                            Technology and frontend development.
-                        </p>
+    <div class="container">
 
-                        <p>
-                            I enjoy helping businesses and teams stay organized,
-                            productive, and consistent by providing reliable
-                            virtual assistance, administrative support, online
-                            research, content creation, multimedia editing, and
-                            digital support.
-                        </p>
+        <div class="section-heading reveal">
 
-                        <p>
-                            I have experience creating and editing digital
-                            content, writing scripts, editing images and videos,
-                            and using AI-assisted tools to improve productivity
-                            and creative workflows.
-                        </p>
+            <p>
+                ABOUT ME
+            </p>
 
-                        <p>
-                            I also have familiarity with GoHighLevel (GHL),
-                            including basic platform functions, workflows,
-                            client management, and automations.
-                        </p>
+            <h2>
+                More than just
+                <span>technical skills.</span>
+            </h2>
 
-                        <p>
-                            My IT background allows me to quickly learn new
-                            software, platforms, and systems. I value clear
-                            communication, time management, organization,
-                            attention to detail, adaptability, and meeting
-                            deadlines.
-                        </p>
+        </div>
 
-                        <div class="about-values">
 
-                            <div>
-                                <i class="fas fa-clock"></i>
-                                <span>Time Management</span>
-                            </div>
+        <div class="about-grid">
 
-                            <div>
-                                <i class="fas fa-comments"></i>
-                                <span>Professional Communication</span>
-                            </div>
+            <div class="about-image reveal">
 
-                            <div>
-                                <i class="fas fa-tasks"></i>
-                                <span>Organization</span>
-                            </div>
+                <div class="image-frame">
 
-                            <div>
-                                <i class="fas fa-lightbulb"></i>
-                                <span>Fast Learner</span>
-                            </div>
-
-                        </div>
-
-                    </div>
+                    <img
+                        src="wen.png"
+                        alt="Wena Rose N. Contiga"
+                    >
 
                 </div>
 
             </div>
 
-        </section>
 
+            <div class="about-content reveal">
 
-        <!-- =====================================
-             EDUCATION
-        ====================================== -->
+                <span class="about-label">
+                    Virtual Assistant • Digital Creator • Developer
+                </span>
 
-        <section class="section education-section" id="education">
+                <h3>
+                    I turn ideas into organized,
+                    engaging, and useful digital work.
+                </h3>
 
-            <div class="container">
+                <p>
 
-                <div class="section-heading">
+                    I am a detail-oriented and adaptable digital
+                    professional with experience in virtual assistance,
+                    content creation, multimedia editing, web development,
+                    and emerging AI technologies.
 
-                    <span class="section-label">
-                        EDUCATION
-                    </span>
+                </p>
 
-                    <h2 class="section-title">
-                        Academic Background
-                    </h2>
+                <p>
 
-                </div>
+                    I enjoy helping teams and businesses manage tasks,
+                    organize information, communicate professionally,
+                    create digital content, and improve their online
+                    presence.
 
+                </p>
 
-                <div class="timeline">
+                <p>
 
-                    <div class="timeline-item">
+                    My technical background allows me to understand
+                    both the creative and technical side of digital work.
+                    I can work independently, learn new platforms quickly,
+                    and adapt to different workflows and tools.
 
-                        <div class="timeline-icon">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
+                </p>
 
-                        <div class="timeline-content">
 
-                            <span class="timeline-date">
-                                2022 - Present
-                            </span>
+                <div class="about-highlights">
 
-                            <h3>
-                                Bachelor of Science in Information Technology
-                            </h3>
+                    <div class="highlight-item">
 
-                            <h4>
-                                Caraga State University
-                            </h4>
-
-                            <p>
-                                Developing skills in web development, database
-                                management, artificial intelligence,
-                                programming, systems analysis, and digital
-                                technologies.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="timeline-item">
-
-                        <div class="timeline-icon">
-                            <i class="fas fa-school"></i>
-                        </div>
-
-                        <div class="timeline-content">
-
-                            <span class="timeline-date">
-                                2016 - 2022
-                            </span>
-
-                            <h3>
-                                Secondary Education
-                            </h3>
-
-                            <h4>
-                                Pedro D. Duncano National High School
-                            </h4>
-
-                            <p>
-                                Consistent honor student with participation
-                                in student organizations and youth activities.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================
-             EXPERIENCE
-        ====================================== -->
-
-        <section class="section experience-section" id="experience">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <span class="section-label">
-                        EXPERIENCE
-                    </span>
-
-                    <h2 class="section-title">
-                        Work Experience
-                    </h2>
-
-                    <p class="section-description">
-                        Experience across virtual assistance, digital content,
-                        multimedia editing, marketing, and technical work.
-                    </p>
-
-                </div>
-
-
-                <div class="experience-list">
-
-
-                    <!-- SKILLSOURCE -->
-
-                    <article class="experience-card featured-experience">
-
-                        <div class="experience-icon">
-                            <i class="fas fa-laptop-house"></i>
-                        </div>
-
-                        <div class="experience-body">
-
-                            <span class="experience-date">
-                                February 2026 - April 2026
-                            </span>
-
-                            <h3>
-                                Virtual Assistant & Digital Content Creator
-                            </h3>
-
-                            <h4>
-                                Skillsource Company
-                            </h4>
-
-                            <p class="experience-intro">
-                                Supported digital and administrative workflows
-                                while creating and editing content for online
-                                use.
-                            </p>
-
-                            <ul class="experience-list-details">
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Provided virtual assistance and digital
-                                    support for daily business tasks.
-                                </li>
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Created and edited digital content for
-                                    online platforms and marketing purposes.
-                                </li>
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Worked on scriptwriting and prepared
-                                    written content based on project
-                                    requirements.
-                                </li>
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Gained practical experience with
-                                    GoHighLevel (GHL) basics, workflows,
-                                    and automations.
-                                </li>
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Edited images and visual materials for
-                                    digital content and promotional use.
-                                </li>
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Edited short-form videos using AI-assisted
-                                    workflows and tools such as VEED.
-                                </li>
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Used AI tools for research, content
-                                    development, editing, and productivity.
-                                </li>
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Followed project instructions, deadlines,
-                                    and changing client requirements.
-                                </li>
-
-                            </ul>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- MARKETING -->
-
-                    <article class="experience-card">
-
-                        <div class="experience-icon">
-                            <i class="fas fa-bullhorn"></i>
-                        </div>
-
-                        <div class="experience-body">
-
-                            <span class="experience-date">
-                                April 2025 - Present
-                            </span>
-
-                            <h3>
-                                Marketing Assistant
-                            </h3>
-
-                            <h4>
-                                Mira's Marketing Firm
-                            </h4>
-
-                            <ul class="experience-list-details">
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Assisted with marketing strategies and
-                                    campaign activities.
-                                </li>
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Coordinated with team members on marketing
-                                    initiatives.
-                                </li>
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Assisted with digital content and
-                                    administrative tasks.
-                                </li>
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Helped maintain organized digital
-                                    workflows and project materials.
-                                </li>
-
-                            </ul>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- RISE UP -->
-
-                    <article class="experience-card">
-
-                        <div class="experience-icon">
-                            <i class="fas fa-video"></i>
-                        </div>
-
-                        <div class="experience-body">
-
-                            <span class="experience-date">
-                                2024 - 2025
-                            </span>
-
-                            <h3>
-                                Virtual Assistant & Video Editor
-                            </h3>
-
-                            <h4>
-                                Rise Up Company
-                            </h4>
-
-                            <ul class="experience-list-details">
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Provided virtual assistance to support
-                                    business operations.
-                                </li>
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Assisted with digital content and
-                                    administrative tasks.
-                                </li>
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Created and edited video content for
-                                    marketing purposes.
-                                </li>
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Assisted with basic digital marketing
-                                    and client-related tasks.
-                                </li>
-
-                            </ul>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- FREELANCE -->
-
-                    <article class="experience-card">
-
-                        <div class="experience-icon">
-                            <i class="fas fa-paint-brush"></i>
-                        </div>
-
-                        <div class="experience-body">
-
-                            <span class="experience-date">
-                                September 2023 - December 2023
-                            </span>
-
-                            <h3>
-                                Freelancer – Graphics & Virtual Assistant
-                            </h3>
-
-                            <h4>
-                                Creatives Company
-                            </h4>
-
-                            <ul class="experience-list-details">
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Created graphic designs and digital
-                                    materials.
-                                </li>
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Provided virtual assistance services.
-                                </li>
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Assisted with social media content.
-                                </li>
-
-                                <li>
-                                    <i class="fas fa-check"></i>
-                                    Organized digital files and content
-                                    materials.
-                                </li>
-
-                            </ul>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================
-             SKILLS
-        ====================================== -->
-
-        <section class="section skills-section" id="skills">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <span class="section-label">
-                        SKILLS
-                    </span>
-
-                    <h2 class="section-title">
-                        What I Can Do
-                    </h2>
-
-                    <p class="section-description">
-                        A combination of Virtual Assistant, creative,
-                        technical, and AI-related skills.
-                    </p>
-
-                </div>
-
-
-                <div class="skills-grid">
-
-
-                    <!-- VA -->
-
-                    <div class="skills-category">
-
-                        <div class="skills-category-header">
-                            <i class="fas fa-user-tie"></i>
-                            <h3>Virtual Assistant Skills</h3>
-                        </div>
-
-                        <div class="skill-tags">
-
-                            <span>Administrative Support</span>
-                            <span>Data Entry</span>
-                            <span>Online Research</span>
-                            <span>Email Management</span>
-                            <span>File Organization</span>
-                            <span>Task Management</span>
-                            <span>Calendar Support</span>
-                            <span>Client Support</span>
-                            <span>Time Management</span>
-                            <span>Communication</span>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- CONTENT -->
-
-                    <div class="skills-category">
-
-                        <div class="skills-category-header">
-                            <i class="fas fa-pen-nib"></i>
-                            <h3>Content Creation</h3>
-                        </div>
-
-                        <div class="skill-tags">
-
-                            <span>Scriptwriting</span>
-                            <span>Content Writing</span>
-                            <span>Social Media Content</span>
-                            <span>Content Planning</span>
-                            <span>Captions</span>
-                            <span>Creative Writing</span>
-                            <span>AI-Assisted Writing</span>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- MULTIMEDIA -->
-
-                    <div class="skills-category">
-
-                        <div class="skills-category-header">
-                            <i class="fas fa-photo-video"></i>
-                            <h3>Multimedia Editing</h3>
-                        </div>
-
-                        <div class="skill-tags">
-
-                            <span>Image Editing</span>
-                            <span>Graphic Design</span>
-                            <span>Video Editing</span>
-                            <span>Short-Form Video</span>
-                            <span>AI Video Editing</span>
-                            <span>VEED</span>
-                            <span>Visual Content</span>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- GHL -->
-
-                    <div class="skills-category">
-
-                        <div class="skills-category-header">
-                            <i class="fas fa-cogs"></i>
-                            <h3>GHL & Automations</h3>
-                        </div>
-
-                        <div class="skill-tags">
-
-                            <span>GoHighLevel Basics</span>
-                            <span>Workflows</span>
-                            <span>Basic Automations</span>
-                            <span>Client Management</span>
-                            <span>Digital Workflows</span>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- AI -->
-
-                    <div class="skills-category">
-
-                        <div class="skills-category-header">
-                            <i class="fas fa-robot"></i>
-                            <h3>AI & Productivity</h3>
-                        </div>
-
-                        <div class="skill-tags">
-
-                            <span>AI Tools</span>
-                            <span>AI-Assisted Research</span>
-                            <span>AI Content Creation</span>
-                            <span>AI Editing</span>
-                            <span>Prompting</span>
-                            <span>Productivity Workflows</span>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- TECHNICAL -->
-
-                    <div class="skills-category">
-
-                        <div class="skills-category-header">
-                            <i class="fas fa-code"></i>
-                            <h3>Technical Skills</h3>
-                        </div>
-
-                        <div class="skill-tags">
-
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                            <span>SQL</span>
-                            <span>Frontend Development</span>
-                            <span>Database Basics</span>
-                            <span>GitHub</span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- SOFTWARE -->
-
-                <div class="tools-section">
-
-                    <h3>
-                        <i class="fas fa-tools"></i>
-                        Tools & Platforms
-                    </h3>
-
-                    <div class="tools-list">
+                        <i class="fa-solid fa-check"></i>
 
                         <span>
-                            <i class="fas fa-video"></i>
+                            Reliable administrative support
+                        </span>
+
+                    </div>
+
+                    <div class="highlight-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Strong written communication
+                        </span>
+
+                    </div>
+
+                    <div class="highlight-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Organized and detail-oriented
+                        </span>
+
+                    </div>
+
+                    <div class="highlight-item">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        <span>
+                            Creative digital content skills
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SERVICES
+========================================================= -->
+
+<section class="services section">
+
+    <div class="container">
+
+        <div class="section-heading center reveal">
+
+            <p>
+                WHAT I CAN DO
+            </p>
+
+            <h2>
+                Skills that help
+                <span>businesses move forward.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="services-grid">
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+
+                <h3>
+                    Virtual Assistance
+                </h3>
+
+                <p>
+
+                    Administrative support, data entry,
+                    online research, file organization,
+                    scheduling, communication, and general
+                    digital assistance.
+
+                </p>
+
+                <span class="service-number">
+                    01
+                </span>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-pen-nib"></i>
+                </div>
+
+                <h3>
+                    Content Creation
+                </h3>
+
+                <p>
+
+                    Social media content, visual editing,
+                    captions, creative assets, basic branding,
+                    and digital content preparation.
+
+                </p>
+
+                <span class="service-number">
+                    02
+                </span>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-video"></i>
+                </div>
+
+                <h3>
+                    Multimedia Editing
+                </h3>
+
+                <p>
+
+                    Image editing, video editing, AI-assisted
+                    content production, short-form content,
+                    and multimedia presentation.
+
+                </p>
+
+                <span class="service-number">
+                    03
+                </span>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                <h3>
+                    AI-Powered Workflows
+                </h3>
+
+                <p>
+
+                    Using AI tools to support content creation,
+                    research, productivity, writing, editing,
+                    and digital workflows.
+
+                </p>
+
+                <span class="service-number">
+                    04
+                </span>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+
+                <h3>
+                    Web Development
+                </h3>
+
+                <p>
+
+                    Responsive websites and interfaces using
+                    HTML, CSS, JavaScript, and modern
+                    frontend development practices.
+
+                </p>
+
+                <span class="service-number">
+                    05
+                </span>
+
+            </div>
+
+
+            <div class="service-card reveal">
+
+                <div class="service-icon">
+                    <i class="fa-solid fa-gears"></i>
+                </div>
+
+                <h3>
+                    GHL & Automations
+                </h3>
+
+                <p>
+
+                    Familiarity with GoHighLevel basics,
+                    workflows, automations, CRM concepts,
+                    and digital process organization.
+
+                </p>
+
+                <span class="service-number">
+                    06
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SKILLS
+========================================================= -->
+
+<section class="skills section" id="skills">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <p>
+                MY SKILLS
+            </p>
+
+            <h2>
+                A balanced mix of
+                <span>creative & technical skills.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="skills-grid">
+
+
+            <!-- LEFT -->
+
+            <div class="skills-column reveal">
+
+                <h3>
+                    Virtual Assistant Skills
+                </h3>
+
+                <p class="skills-description">
+
+                    Practical skills that help keep day-to-day
+                    business operations organized and efficient.
+
+                </p>
+
+
+                <div class="skill">
+
+                    <div class="skill-info">
+
+                        <span>
+                            Administrative Support
+                        </span>
+
+                        <strong>
+                            92%
+                        </strong>
+
+                    </div>
+
+                    <div class="skill-bar">
+                        <span style="width:92%"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <div class="skill-info">
+
+                        <span>
+                            Data Entry & Organization
+                        </span>
+
+                        <strong>
+                            94%
+                        </strong>
+
+                    </div>
+
+                    <div class="skill-bar">
+                        <span style="width:94%"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <div class="skill-info">
+
+                        <span>
+                            Communication
+                        </span>
+
+                        <strong>
+                            91%
+                        </strong>
+
+                    </div>
+
+                    <div class="skill-bar">
+                        <span style="width:91%"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <div class="skill-info">
+
+                        <span>
+                            Online Research
+                        </span>
+
+                        <strong>
+                            90%
+                        </strong>
+
+                    </div>
+
+                    <div class="skill-bar">
+                        <span style="width:90%"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <div class="skill-info">
+
+                        <span>
+                            Time Management
+                        </span>
+
+                        <strong>
+                            93%
+                        </strong>
+
+                    </div>
+
+                    <div class="skill-bar">
+                        <span style="width:93%"></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT -->
+
+            <div class="skills-column reveal">
+
+                <h3>
+                    Digital & Technical Skills
+                </h3>
+
+                <p class="skills-description">
+
+                    Creative and technical abilities for digital
+                    content, websites, automation, and AI-assisted work.
+
+                </p>
+
+
+                <div class="skill">
+
+                    <div class="skill-info">
+
+                        <span>
+                            Digital Content Creation
+                        </span>
+
+                        <strong>
+                            90%
+                        </strong>
+
+                    </div>
+
+                    <div class="skill-bar">
+                        <span style="width:90%"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <div class="skill-info">
+
+                        <span>
+                            Image & Multimedia Editing
+                        </span>
+
+                        <strong>
+                            88%
+                        </strong>
+
+                    </div>
+
+                    <div class="skill-bar">
+                        <span style="width:88%"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <div class="skill-info">
+
+                        <span>
+                            AI-Assisted Editing
+                        </span>
+
+                        <strong>
+                            87%
+                        </strong>
+
+                    </div>
+
+                    <div class="skill-bar">
+                        <span style="width:87%"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <div class="skill-info">
+
+                        <span>
+                            Frontend Development
+                        </span>
+
+                        <strong>
+                            86%
+                        </strong>
+
+                    </div>
+
+                    <div class="skill-bar">
+                        <span style="width:86%"></span>
+                    </div>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <div class="skill-info">
+
+                        <span>
+                            GHL Basics & Automations
+                        </span>
+
+                        <strong>
+                            78%
+                        </strong>
+
+                    </div>
+
+                    <div class="skill-bar">
+                        <span style="width:78%"></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOOLS -->
+
+        <div class="tools-section reveal">
+
+            <p class="tools-title">
+                TOOLS & TECHNOLOGIES
+            </p>
+
+            <div class="tools-list">
+
+                <span>
+                    <i class="fa-solid fa-file"></i>
+                    Google Workspace
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    AI Tools
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-video"></i>
+                    VEED
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-gears"></i>
+                    GoHighLevel
+                </span>
+
+                <span>
+                    <i class="fa-brands fa-html5"></i>
+                    HTML
+                </span>
+
+                <span>
+                    <i class="fa-brands fa-css3-alt"></i>
+                    CSS
+                </span>
+
+                <span>
+                    <i class="fa-brands fa-js"></i>
+                    JavaScript
+                </span>
+
+                <span>
+                    <i class="fa-brands fa-github"></i>
+                    GitHub
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     EXPERIENCE
+========================================================= -->
+
+<section class="experience section" id="experience">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <p>
+                EXPERIENCE
+            </p>
+
+            <h2>
+                Where I've
+                <span>gained experience.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="timeline">
+
+
+            <!-- SKILLSOURCE -->
+
+            <div class="timeline-item reveal">
+
+                <div class="timeline-dot"></div>
+
+                <div class="timeline-date">
+                    February 2026 — April 2026
+                </div>
+
+                <div class="experience-card">
+
+                    <div class="experience-header">
+
+                        <div>
+
+                            <span class="experience-type">
+                                Professional Experience
+                            </span>
+
+                            <h3>
+                                SkillsSource Company
+                            </h3>
+
+                        </div>
+
+                        <i class="fa-solid fa-briefcase"></i>
+
+                    </div>
+
+
+                    <p>
+
+                        Worked on digital and content-related tasks
+                        while supporting business workflows and
+                        online operations.
+
+                    </p>
+
+
+                    <ul class="experience-list">
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Digital content creation and preparation
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Image and multimedia editing
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            AI-assisted content and video editing
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Video editing using tools such as VEED
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Scriptwriting and content scripting
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            GHL basics and workflow automations
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Online research and digital organization
+                        </li>
+
+                    </ul>
+
+
+                    <div class="experience-tags">
+
+                        <span>
+                            Content Creation
+                        </span>
+
+                        <span>
+                            Scriptwriting
+                        </span>
+
+                        <span>
                             VEED
                         </span>
 
                         <span>
-                            <i class="fas fa-robot"></i>
                             AI Tools
                         </span>
 
                         <span>
-                            <i class="fas fa-project-diagram"></i>
-                            GoHighLevel
+                            GHL
                         </span>
 
                         <span>
-                            <i class="fab fa-github"></i>
-                            GitHub
-                        </span>
-
-                        <span>
-                            <i class="fab fa-figma"></i>
-                            Figma
-                        </span>
-
-                        <span>
-                            <i class="fas fa-code"></i>
-                            VS Code
+                            Automation
                         </span>
 
                     </div>
@@ -879,804 +1110,1345 @@
 
             </div>
 
-        </section>
 
+            <!-- PREVIOUS EXPERIENCE -->
 
-        <!-- =====================================
-             PORTFOLIO
-        ====================================== -->
+            <div class="timeline-item reveal">
 
-        <section class="section portfolio-section" id="portfolio">
+                <div class="timeline-dot"></div>
 
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <span class="section-label">
-                        MY WORK
-                    </span>
-
-                    <h2 class="section-title">
-                        Digital Content & Multimedia Portfolio
-                    </h2>
-
-                    <p class="section-description">
-                        Recent image editing and digital content work from
-                        my previous work experience.
-                    </p>
-
+                <div class="timeline-date">
+                    Previous Experience
                 </div>
 
+                <div class="experience-card">
 
-                <div class="portfolio-grid">
+                    <div class="experience-header">
 
-                    <div class="portfolio-item">
-                        <img src="ss2.png" alt="Digital content work 2" loading="lazy">
-                    </div>
+                        <div>
 
-                    <div class="portfolio-item">
-                        <img src="ss3.png" alt="Digital content work 3" loading="lazy">
-                    </div>
-
-                    <div class="portfolio-item">
-                        <img src="ss4.png" alt="Digital content work 4" loading="lazy">
-                    </div>
-
-                    <div class="portfolio-item">
-                        <img src="ss5.png" alt="Digital content work 5" loading="lazy">
-                    </div>
-
-                    <div class="portfolio-item">
-                        <img src="ss6.png" alt="Digital content work 6" loading="lazy">
-                    </div>
-
-                    <div class="portfolio-item">
-                        <img src="ss7.png" alt="Digital content work 7" loading="lazy">
-                    </div>
-
-                    <div class="portfolio-item">
-                        <img src="ss8.png" alt="Digital content work 8" loading="lazy">
-                    </div>
-
-                    <div class="portfolio-item">
-                        <img src="ss9.png" alt="Digital content work 9" loading="lazy">
-                    </div>
-
-                    <div class="portfolio-item">
-                        <img src="ss10.png" alt="Digital content work 10" loading="lazy">
-                    </div>
-
-                    <div class="portfolio-item">
-                        <img src="ss11.png" alt="Digital content work 11" loading="lazy">
-                    </div>
-
-                    <div class="portfolio-item">
-                        <img src="ss12.png" alt="Digital content work 12" loading="lazy">
-                    </div>
-
-                    <div class="portfolio-item">
-                        <img src="ss13.png" alt="Digital content work 13" loading="lazy">
-                    </div>
-
-                    <div class="portfolio-item">
-                        <img src="ss14.png" alt="Digital content work 14" loading="lazy">
-                    </div>
-
-                    <div class="portfolio-item">
-                        <img src="ss15.png" alt="Digital content work 15" loading="lazy">
-                    </div>
-
-                    <div class="portfolio-item">
-                        <img src="ss16.png" alt="Digital content work 16" loading="lazy">
-                    </div>
-
-                    <div class="portfolio-item">
-                        <img src="ss17.png" alt="Digital content work 17" loading="lazy">
-                    </div>
-
-                    <div class="portfolio-item">
-                        <img src="ss18.png" alt="Digital content work 18" loading="lazy">
-                    </div>
-
-                </div>
-
-
-                <!-- VIDEO -->
-
-                <div class="video-portfolio">
-
-                    <div class="video-heading">
-
-                        <span class="section-label">
-                            VIDEO EDITING
-                        </span>
-
-                        <h3>
-                            Multimedia Editing Work
-                        </h3>
-
-                        <p>
-                            A sample of my video editing and AI-assisted
-                            multimedia work.
-                        </p>
-
-                    </div>
-
-
-                    <div class="video-wrapper">
-
-                        <video
-                            controls
-                            preload="metadata"
-                            poster="ss18.png"
-                        >
-
-                            <!-- CHANGE THIS FILE NAME -->
-                            <source
-                                src="video-work.mp4"
-                                type="video/mp4"
-                            >
-
-                            Your browser does not support video playback.
-
-                        </video>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================
-             PROJECTS
-        ====================================== -->
-
-        <section class="section projects-section" id="projects">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <span class="section-label">
-                        TECHNICAL WORK
-                    </span>
-
-                    <h2 class="section-title">
-                        IT & Development Projects
-                    </h2>
-
-                </div>
-
-
-                <div class="projects-grid">
-
-
-                    <article class="project-card">
-
-                        <div class="project-image">
-
-                            <img
-                                src="isis.JPG"
-                                alt="In-Sys-107 Inventory Management System"
-                                loading="lazy"
-                            >
-
-                        </div>
-
-                        <div class="project-content">
-
-                            <span class="project-category">
-                                Web Application
+                            <span class="experience-type">
+                                Previous Professional Experience
                             </span>
 
                             <h3>
-                                In-Sys-107
+                                Digital Content & Creative Work
                             </h3>
 
-                            <p>
-                                A comprehensive inventory management system
-                                with user authentication and a modern
-                                interface.
-                            </p>
-
-                            <a
-                                href="https://wena-wenxx.github.io/In-Sys-107/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="project-link"
-                            >
-                                View Project
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
-
                         </div>
 
-                    </article>
+                        <i class="fa-solid fa-pen-nib"></i>
 
+                    </div>
 
-                    <article class="project-card">
-
-                        <div class="project-image">
-
-                            <img
-                                src="tresm.JPG"
-                                alt="Tres Marias Project"
-                                loading="lazy"
-                            >
-
-                        </div>
-
-                        <div class="project-content">
-
-                            <span class="project-category">
-                                Team Project
-                            </span>
-
-                            <h3>
-                                Tres Marias
-                            </h3>
-
-                            <p>
-                                A collaborative project portfolio showcasing
-                                software development and modern design.
-                            </p>
-
-                            <a
-                                href="https://wena-wenxx.github.io/TresM.-/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="project-link"
-                            >
-                                View Project
-                                <i class="fas fa-arrow-right"></i>
-                            </a>
-
-                        </div>
-
-                    </article>
-
-
-                    <article class="project-card">
-
-                        <div class="project-image">
-
-                            <img
-                                src="safet.JPG"
-                                alt="SAFE-T Alert System"
-                                loading="lazy"
-                            >
-
-                        </div>
-
-                        <div class="project-content">
-
-                            <span class="project-category">
-                                UI/UX & Figma
-                            </span>
-
-                            <h3>
-                                SAFE-T Alert System
-                            </h3>
-
-                            <p>
-                                An emergency reporting system concept
-                                designed for Barangay Tiniwisan.
-                            </p>
-
-                            <a
-                                href="https://www.figma.com/proto/k6lH29AykIxE2B0sL5Vuwb/Crime-Alert-System?node-id=2379-2&t=ntSOW2nCb0cF0DoM-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=2379%3A2"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="project-link"
-                            >
-                                View Prototype
-                                <i class="fab fa-figma"></i>
-                            </a>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-
-                <div class="github-cta">
 
                     <p>
-                        More projects and technical work are available on my
-                        GitHub.
+
+                        Worked on digital content and creative tasks
+                        involving image editing, content preparation,
+                        and multimedia materials.
+
                     </p>
 
-                    <a
-                        href="https://github.com/wena-wenxx"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn secondary-btn"
-                    >
-                        <i class="fab fa-github"></i>
-                        View GitHub
-                    </a>
+
+                    <ul class="experience-list">
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Image editing and visual content preparation
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Digital content production
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Creative asset organization
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Multimedia editing
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-check"></i>
+                            Following client and company requirements
+                        </li>
+
+                    </ul>
 
                 </div>
 
             </div>
 
-        </section>
+        </div>
+
+    </div>
+
+</section>
 
 
-        <!-- =====================================
-             CERTIFICATIONS
-        ====================================== -->
+<!-- =========================================================
+     PORTFOLIO
+========================================================= -->
 
-        <section class="section certifications-section" id="certifications">
+<section class="portfolio section" id="portfolio">
 
-            <div class="container">
+    <div class="container">
 
-                <div class="section-heading">
+        <div class="section-heading reveal">
 
-                    <span class="section-label">
-                        CERTIFICATIONS
-                    </span>
+            <p>
+                MY PORTFOLIO
+            </p>
 
-                    <h2 class="section-title">
-                        Certificates
-                    </h2>
+            <h2>
+                Recent work &
+                <span>creative projects.</span>
+            </h2>
 
-                </div>
+            <p class="heading-description">
 
+                A selection of recent image editing,
+                digital content, and multimedia work.
 
-                <div class="certifications-grid">
+            </p>
 
-
-                    <div class="certificate-card">
-
-                        <img
-                            src="tesda wena.JPG"
-                            alt="Microsoft AI Course Certificate"
-                            loading="lazy"
-                        >
-
-                        <div>
-                            <h3>
-                                Azure AI Fundamentals
-                            </h3>
-
-                            <p>
-                                TESDA • 2025
-                            </p>
-                        </div>
-
-                    </div>
+        </div>
 
 
-                    <div class="certificate-card">
+        <!-- CATEGORY -->
 
-                        <img
-                            src="sql.jpg"
-                            alt="SQL Certificate"
-                            loading="lazy"
-                        >
+        <div class="portfolio-filter reveal">
 
-                        <div>
-                            <h3>
-                                Introduction to SQL
-                            </h3>
+            <button
+                class="filter-btn active"
+                data-filter="all"
+            >
+                All
+            </button>
 
-                            <p>
-                                SoloLearn • 2025
-                            </p>
-                        </div>
+            <button
+                class="filter-btn"
+                data-filter="image"
+            >
+                Image Editing
+            </button>
 
-                    </div>
+            <button
+                class="filter-btn"
+                data-filter="video"
+            >
+                Video
+            </button>
 
+            <button
+                class="filter-btn"
+                data-filter="content"
+            >
+                Content
+            </button>
 
-                    <div class="certificate-card">
-
-                        <img
-                            src="des c.JPG"
-                            alt="Developing Sites for the Web Certificate"
-                            loading="lazy"
-                        >
-
-                        <div>
-                            <h3>
-                                Developing Sites for the Web
-                            </h3>
-
-                            <p>
-                                IBM SkillsBuild
-                            </p>
-                        </div>
-
-                    </div>
+        </div>
 
 
-                    <div class="certificate-card">
+        <!-- IMAGE CAROUSEL -->
 
-                        <img
-                            src="web dev.JPG"
-                            alt="Web Development Basics Certificate"
-                            loading="lazy"
-                        >
+        <div class="portfolio-carousel-wrapper reveal">
 
-                        <div>
-                            <h3>
-                                Web Development Basics
-                            </h3>
-
-                            <p>
-                                IBM SkillsBuild
-                            </p>
-                        </div>
-
-                    </div>
+            <button
+                class="carousel-btn carousel-prev"
+                id="prevBtn"
+                aria-label="Previous portfolio item"
+            >
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
 
 
-                    <div class="certificate-card">
+            <div class="portfolio-carousel" id="portfolioCarousel">
+
+
+                <!-- IMAGE 1 -->
+
+                <article
+                    class="portfolio-card"
+                    data-category="image"
+                >
+
+                    <div class="portfolio-image">
 
                         <img
-                            src="cert wena html.JPG"
-                            alt="HTML and CSS Certificate"
-                            loading="lazy"
+                            src="ss2.png"
+                            alt="Recent image editing project 1"
                         >
 
-                        <div>
-                            <h3>
-                                HTML & CSS
-                            </h3>
-
-                            <p>
-                                IBM SkillsBuild
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="certificate-card">
-
-                        <img
-                            src="html wena.jpg"
-                            alt="HTML Certificate"
-                            loading="lazy"
-                        >
-
-                        <div>
-                            <h3>
-                                Introduction to HTML
-                            </h3>
-
-                            <p>
-                                SoloLearn
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="certificate-card">
-
-                        <img
-                            src="wena css certt.jpg"
-                            alt="CSS Certificate"
-                            loading="lazy"
-                        >
-
-                        <div>
-                            <h3>
-                                Introduction to CSS
-                            </h3>
-
-                            <p>
-                                SoloLearn
-                            </p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="certificate-card">
-
-                        <img
-                            src="jsss.jpg"
-                            alt="JavaScript Certificate"
-                            loading="lazy"
-                        >
-
-                        <div>
-                            <h3>
-                                Introduction to JavaScript
-                            </h3>
-
-                            <p>
-                                SoloLearn
-                            </p>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- =====================================
-             CONTACT
-        ====================================== -->
-
-        <section class="section contact-section" id="contact">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <span class="section-label">
-                        CONTACT
-                    </span>
-
-                    <h2 class="section-title">
-                        Let's Work Together
-                    </h2>
-
-                    <p class="section-description">
-                        Looking for a reliable Virtual Assistant or digital
-                        content creator? I'd love to hear about your project.
-                    </p>
-
-                </div>
-
-
-                <div class="contact-grid">
-
-
-                    <div class="contact-info">
-
-                        <div class="contact-card">
-
-                            <div class="contact-icon">
-                                <i class="fas fa-envelope"></i>
-                            </div>
+                        <div class="portfolio-overlay">
 
                             <div>
-                                <span>Email</span>
-                                <a href="mailto:wenanacontiga@gmail.com">
-                                    wenanacontiga@gmail.com
-                                </a>
-                            </div>
 
-                        </div>
+                                <span>
+                                    IMAGE EDITING
+                                </span>
 
+                                <h3>
+                                    Creative Edit 01
+                                </h3>
 
-                        <div class="contact-card">
-
-                            <div class="contact-icon">
-                                <i class="fas fa-phone"></i>
-                            </div>
-
-                            <div>
-                                <span>Phone</span>
                                 <p>
-                                    09353961566
+                                    Recent image editing work.
                                 </p>
-                            </div>
-
-                        </div>
-
-
-                        <div class="contact-card">
-
-                            <div class="contact-icon">
-                                <i class="fas fa-location-dot"></i>
-                            </div>
-
-                            <div>
-                                <span>Location</span>
-                                <p>
-                                    Butuan City, Agusan del Norte
-                                </p>
-                            </div>
-
-                        </div>
-
-
-                        <div class="social-links">
-
-                            <a
-                                href="https://www.linkedin.com/in/wena-rose-contiga-254b85380"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="LinkedIn"
-                            >
-                                <i class="fab fa-linkedin-in"></i>
-                            </a>
-
-                            <a
-                                href="https://www.facebook.com/wenana.contiga"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Facebook"
-                            >
-                                <i class="fab fa-facebook-f"></i>
-                            </a>
-
-                            <a
-                                href="https://www.instagram.com/nanariiee_"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Instagram"
-                            >
-                                <i class="fab fa-instagram"></i>
-                            </a>
-
-                            <a
-                                href="https://github.com/wena-wenxx"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="GitHub"
-                            >
-                                <i class="fab fa-github"></i>
-                            </a>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="contact-form-wrapper">
-
-                        <form id="contactForm">
-
-                            <div class="form-group">
-
-                                <label for="name">
-                                    Name
-                                </label>
-
-                                <input
-                                    type="text"
-                                    id="name"
-                                    placeholder="Your name"
-                                    required
-                                >
 
                             </div>
-
-
-                            <div class="form-group">
-
-                                <label for="email">
-                                    Email
-                                </label>
-
-                                <input
-                                    type="email"
-                                    id="email"
-                                    placeholder="your@email.com"
-                                    required
-                                >
-
-                            </div>
-
-
-                            <div class="form-group">
-
-                                <label for="message">
-                                    Message
-                                </label>
-
-                                <textarea
-                                    id="message"
-                                    rows="6"
-                                    placeholder="Tell me about your project..."
-                                    required
-                                ></textarea>
-
-                            </div>
-
 
                             <button
-                                type="submit"
-                                class="btn primary-btn"
+                                class="view-image"
+                                data-image="ss2.png"
+                                data-title="Creative Edit 01"
                             >
-                                <i class="fas fa-paper-plane"></i>
-                                Send Message
+                                <i class="fa-solid fa-expand"></i>
                             </button>
 
-                        </form>
+                        </div>
 
                     </div>
 
-                </div>
+                </article>
+
+
+                <!-- IMAGE 2 -->
+
+                <article
+                    class="portfolio-card"
+                    data-category="image"
+                >
+
+                    <div class="portfolio-image">
+
+                        <img
+                            src="ss3.png"
+                            alt="Recent image editing project 2"
+                        >
+
+                        <div class="portfolio-overlay">
+
+                            <div>
+
+                                <span>
+                                    IMAGE EDITING
+                                </span>
+
+                                <h3>
+                                    Creative Edit 02
+                                </h3>
+
+                                <p>
+                                    Recent image editing work.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="view-image"
+                                data-image="ss3.png"
+                                data-title="Creative Edit 02"
+                            >
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- IMAGE 3 -->
+
+                <article
+                    class="portfolio-card"
+                    data-category="image"
+                >
+
+                    <div class="portfolio-image">
+
+                        <img
+                            src="ss4.png"
+                            alt="Recent image editing project 3"
+                        >
+
+                        <div class="portfolio-overlay">
+
+                            <div>
+
+                                <span>
+                                    IMAGE EDITING
+                                </span>
+
+                                <h3>
+                                    Creative Edit 03
+                                </h3>
+
+                                <p>
+                                    Recent image editing work.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="view-image"
+                                data-image="ss4.png"
+                                data-title="Creative Edit 03"
+                            >
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- IMAGE 4 -->
+
+                <article
+                    class="portfolio-card"
+                    data-category="image"
+                >
+
+                    <div class="portfolio-image">
+
+                        <img
+                            src="ss5.png"
+                            alt="Recent image editing project 4"
+                        >
+
+                        <div class="portfolio-overlay">
+
+                            <div>
+
+                                <span>
+                                    IMAGE EDITING
+                                </span>
+
+                                <h3>
+                                    Creative Edit 04
+                                </h3>
+
+                                <p>
+                                    Recent image editing work.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="view-image"
+                                data-image="ss5.png"
+                                data-title="Creative Edit 04"
+                            >
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- IMAGE 5 -->
+
+                <article
+                    class="portfolio-card"
+                    data-category="image"
+                >
+
+                    <div class="portfolio-image">
+
+                        <img
+                            src="ss6.png"
+                            alt="Recent image editing project 5"
+                        >
+
+                        <div class="portfolio-overlay">
+
+                            <div>
+
+                                <span>
+                                    IMAGE EDITING
+                                </span>
+
+                                <h3>
+                                    Creative Edit 05
+                                </h3>
+
+                                <p>
+                                    Recent image editing work.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="view-image"
+                                data-image="ss6.png"
+                                data-title="Creative Edit 05"
+                            >
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- IMAGE 6 -->
+
+                <article
+                    class="portfolio-card"
+                    data-category="image"
+                >
+
+                    <div class="portfolio-image">
+
+                        <img
+                            src="ss7.png"
+                            alt="Recent image editing project 6"
+                        >
+
+                        <div class="portfolio-overlay">
+
+                            <div>
+
+                                <span>
+                                    IMAGE EDITING
+                                </span>
+
+                                <h3>
+                                    Creative Edit 06
+                                </h3>
+
+                                <p>
+                                    Recent image editing work.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="view-image"
+                                data-image="ss7.png"
+                                data-title="Creative Edit 06"
+                            >
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- IMAGE 7 -->
+
+                <article
+                    class="portfolio-card"
+                    data-category="image"
+                >
+
+                    <div class="portfolio-image">
+
+                        <img
+                            src="ss8.png"
+                            alt="Recent image editing project 7"
+                        >
+
+                        <div class="portfolio-overlay">
+
+                            <div>
+
+                                <span>
+                                    IMAGE EDITING
+                                </span>
+
+                                <h3>
+                                    Creative Edit 07
+                                </h3>
+
+                                <p>
+                                    Recent image editing work.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="view-image"
+                                data-image="ss8.png"
+                                data-title="Creative Edit 07"
+                            >
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- IMAGE 8 -->
+
+                <article
+                    class="portfolio-card"
+                    data-category="image"
+                >
+
+                    <div class="portfolio-image">
+
+                        <img
+                            src="ss9.png"
+                            alt="Recent image editing project 8"
+                        >
+
+                        <div class="portfolio-overlay">
+
+                            <div>
+
+                                <span>
+                                    IMAGE EDITING
+                                </span>
+
+                                <h3>
+                                    Creative Edit 08
+                                </h3>
+
+                                <p>
+                                    Recent image editing work.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="view-image"
+                                data-image="ss9.png"
+                                data-title="Creative Edit 08"
+                            >
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- IMAGE 9 -->
+
+                <article
+                    class="portfolio-card"
+                    data-category="image"
+                >
+
+                    <div class="portfolio-image">
+
+                        <img
+                            src="ss10.png"
+                            alt="Recent image editing project 9"
+                        >
+
+                        <div class="portfolio-overlay">
+
+                            <div>
+
+                                <span>
+                                    IMAGE EDITING
+                                </span>
+
+                                <h3>
+                                    Creative Edit 09
+                                </h3>
+
+                                <p>
+                                    Recent image editing work.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="view-image"
+                                data-image="ss10.png"
+                                data-title="Creative Edit 09"
+                            >
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- IMAGE 10 -->
+
+                <article
+                    class="portfolio-card"
+                    data-category="image"
+                >
+
+                    <div class="portfolio-image">
+
+                        <img
+                            src="ss11.png"
+                            alt="Recent image editing project 10"
+                        >
+
+                        <div class="portfolio-overlay">
+
+                            <div>
+
+                                <span>
+                                    IMAGE EDITING
+                                </span>
+
+                                <h3>
+                                    Creative Edit 10
+                                </h3>
+
+                                <p>
+                                    Recent image editing work.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="view-image"
+                                data-image="ss11.png"
+                                data-title="Creative Edit 10"
+                            >
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- IMAGE 11 -->
+
+                <article
+                    class="portfolio-card"
+                    data-category="image"
+                >
+
+                    <div class="portfolio-image">
+
+                        <img
+                            src="ss12.png"
+                            alt="Recent image editing project 11"
+                        >
+
+                        <div class="portfolio-overlay">
+
+                            <div>
+
+                                <span>
+                                    IMAGE EDITING
+                                </span>
+
+                                <h3>
+                                    Creative Edit 11
+                                </h3>
+
+                                <p>
+                                    Recent image editing work.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="view-image"
+                                data-image="ss12.png"
+                                data-title="Creative Edit 11"
+                            >
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- IMAGE 12 -->
+
+                <article
+                    class="portfolio-card"
+                    data-category="image"
+                >
+
+                    <div class="portfolio-image">
+
+                        <img
+                            src="ss13.png"
+                            alt="Recent image editing project 12"
+                        >
+
+                        <div class="portfolio-overlay">
+
+                            <div>
+
+                                <span>
+                                    IMAGE EDITING
+                                </span>
+
+                                <h3>
+                                    Creative Edit 12
+                                </h3>
+
+                                <p>
+                                    Recent image editing work.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="view-image"
+                                data-image="ss13.png"
+                                data-title="Creative Edit 12"
+                            >
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- IMAGE 13 -->
+
+                <article
+                    class="portfolio-card"
+                    data-category="image"
+                >
+
+                    <div class="portfolio-image">
+
+                        <img
+                            src="ss14.png"
+                            alt="Recent image editing project 13"
+                        >
+
+                        <div class="portfolio-overlay">
+
+                            <div>
+
+                                <span>
+                                    IMAGE EDITING
+                                </span>
+
+                                <h3>
+                                    Creative Edit 13
+                                </h3>
+
+                                <p>
+                                    Recent image editing work.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="view-image"
+                                data-image="ss14.png"
+                                data-title="Creative Edit 13"
+                            >
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- IMAGE 14 -->
+
+                <article
+                    class="portfolio-card"
+                    data-category="image"
+                >
+
+                    <div class="portfolio-image">
+
+                        <img
+                            src="ss15.png"
+                            alt="Recent image editing project 14"
+                        >
+
+                        <div class="portfolio-overlay">
+
+                            <div>
+
+                                <span>
+                                    IMAGE EDITING
+                                </span>
+
+                                <h3>
+                                    Creative Edit 14
+                                </h3>
+
+                                <p>
+                                    Recent image editing work.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="view-image"
+                                data-image="ss15.png"
+                                data-title="Creative Edit 14"
+                            >
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- IMAGE 15 -->
+
+                <article
+                    class="portfolio-card"
+                    data-category="image"
+                >
+
+                    <div class="portfolio-image">
+
+                        <img
+                            src="ss16.png"
+                            alt="Recent image editing project 15"
+                        >
+
+                        <div class="portfolio-overlay">
+
+                            <div>
+
+                                <span>
+                                    IMAGE EDITING
+                                </span>
+
+                                <h3>
+                                    Creative Edit 15
+                                </h3>
+
+                                <p>
+                                    Recent image editing work.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="view-image"
+                                data-image="ss16.png"
+                                data-title="Creative Edit 15"
+                            >
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- IMAGE 16 -->
+
+                <article
+                    class="portfolio-card"
+                    data-category="image"
+                >
+
+                    <div class="portfolio-image">
+
+                        <img
+                            src="ss17.png"
+                            alt="Recent image editing project 16"
+                        >
+
+                        <div class="portfolio-overlay">
+
+                            <div>
+
+                                <span>
+                                    IMAGE EDITING
+                                </span>
+
+                                <h3>
+                                    Creative Edit 16
+                                </h3>
+
+                                <p>
+                                    Recent image editing work.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="view-image"
+                                data-image="ss17.png"
+                                data-title="Creative Edit 16"
+                            >
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- IMAGE 17 -->
+
+                <article
+                    class="portfolio-card"
+                    data-category="image"
+                >
+
+                    <div class="portfolio-image">
+
+                        <img
+                            src="ss18.png"
+                            alt="Recent image editing project 17"
+                        >
+
+                        <div class="portfolio-overlay">
+
+                            <div>
+
+                                <span>
+                                    IMAGE EDITING
+                                </span>
+
+                                <h3>
+                                    Creative Edit 17
+                                </h3>
+
+                                <p>
+                                    Recent image editing work.
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="view-image"
+                                data-image="ss18.png"
+                                data-title="Creative Edit 17"
+                            >
+                                <i class="fa-solid fa-expand"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </article>
 
             </div>
 
-        </section>
 
-    </main>
+            <button
+                class="carousel-btn carousel-next"
+                id="nextBtn"
+                aria-label="Next portfolio item"
+            >
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
 
-
-    <!-- =====================================
-         FOOTER
-    ====================================== -->
-
-    <footer class="footer">
-
-        <div class="container">
-
-            <div class="footer-content">
-
-                <div>
-
-                    <h3>
-                        Wena Rose Contiga
-                    </h3>
-
-                    <p>
-                        Virtual Assistant • Digital Content Creator
-                    </p>
-
-                </div>
+        </div>
 
 
-                <div class="footer-socials">
-
-                    <a
-                        href="https://github.com/wena-wenxx"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <i class="fab fa-github"></i>
-                    </a>
-
-                    <a
-                        href="https://www.linkedin.com/in/wena-rose-contiga-254b85380"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-
-                    <a
-                        href="https://www.facebook.com/wenana.contiga"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
-
-                    <a
-                        href="https://www.instagram.com/nanariiee_"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        <i class="fab fa-instagram"></i>
-                    </a>
-
-                </div>
-
-            </div>
+        <div class="carousel-indicators" id="carouselIndicators"></div>
 
 
-            <div class="footer-bottom">
+        <!-- VIDEO PORTFOLIO -->
+
+        <div class="video-portfolio reveal">
+
+            <div class="video-heading">
+
+                <span>
+                    VIDEO PORTFOLIO
+                </span>
+
+                <h3>
+                    Multimedia & AI-Assisted Editing
+                </h3>
 
                 <p>
-                    © 2026 Wena Rose N. Contiga. All rights reserved.
+                    A sample of my video editing and digital
+                    content work using modern editing and
+                    AI-assisted tools.
+                </p>
+
+            </div>
+
+
+            <div class="video-container">
+
+                <!--
+                    CHANGE "video.mp4" TO YOUR ACTUAL VIDEO FILE NAME.
+
+                    Example:
+
+                    <video controls>
+                        <source src="my-video.mp4" type="video/mp4">
+                    </video>
+                -->
+
+                <video
+                    controls
+                    preload="metadata"
+                    poster="ss2.png"
+                >
+
+                    <source
+                        src="video.mp4"
+                        type="video/mp4"
+                    >
+
+                    Your browser does not support
+                    HTML5 video.
+
+                </video>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     WHY HIRE ME
+========================================================= -->
+
+<section class="why-hire section">
+
+    <div class="container">
+
+        <div class="section-heading center reveal">
+
+            <p>
+                WHY WORK WITH ME
+            </p>
+
+            <h2>
+                More than completing tasks —
+                <span>I help get things done.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="why-grid">
+
+            <div class="why-card reveal">
+
+                <div class="why-icon">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+
+                <h3>
+                    Fast Learner
+                </h3>
+
+                <p>
+                    I adapt quickly to new tools,
+                    platforms, systems, and workflows.
+                </p>
+
+            </div>
+
+
+            <div class="why-card reveal">
+
+                <div class="why-icon">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+
+                <h3>
+                    Organized
+                </h3>
+
+                <p>
+                    I value clear systems, proper
+                    documentation, and organized work.
+                </p>
+
+            </div>
+
+
+            <div class="why-card reveal">
+
+                <div class="why-icon">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+
+                <h3>
+                    Communicative
+                </h3>
+
+                <p>
+                    I understand the importance of
+                    professional and timely communication.
+                </p>
+
+            </div>
+
+
+            <div class="why-card reveal">
+
+                <div class="why-icon">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+
+                <h3>
+                    Creative Problem Solver
+                </h3>
+
+                <p>
+                    I combine creativity, technical skills,
+                    and AI tools to find practical solutions.
                 </p>
 
             </div>
 
         </div>
 
-    </footer>
+    </div>
+
+</section>
 
 
-    <!-- JavaScript -->
-    <script src="script.js"></script>
+<!-- =========================================================
+     CONTACT
+========================================================= -->
+
+<section class="contact section" id="contact">
+
+    <div class="container">
+
+        <div class="contact-box reveal">
+
+            <div class="contact-content">
+
+                <p>
+                    LET'S CONNECT
+                </p>
+
+                <h2>
+                    Have a project
+                    <span>in mind?</span>
+                </h2>
+
+                <p class="contact-description">
+
+                    Whether you need a reliable virtual assistant,
+                    creative content support, multimedia editing,
+                    or help with a digital project, I'd love to
+                    hear from you.
+
+                </p>
+
+
+                <div class="contact-details">
+
+                    <a href="mailto:your.email@gmail.com">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <span>
+                            your.email@gmail.com
+                        </span>
+
+                    </a>
+
+
+                    <a href="#">
+
+                        <i class="fa-brands fa-linkedin"></i>
+
+                        <span>
+                            LinkedIn
+                        </span>
+
+                    </a>
+
+
+                    <a href="#">
+
+                        <i class="fa-brands fa-facebook"></i>
+
+                        <span>
+                            Facebook
+                        </span>
+
+                    </a>
+
+                </div>
+
+
+                <a
+                    href="mailto:your.email@gmail.com"
+                    class="btn btn-primary"
+                >
+
+                    Contact Me
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <div class="contact-decoration">
+
+                <div class="contact-circle">
+
+                    <span>
+                        LET'S
+                    </span>
+
+                    <strong>
+                        WORK
+                    </strong>
+
+                    <span>
+                        TOGETHER
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer class="footer">
+
+    <div class="container footer-container">
+
+        <a href="#home" class="logo">
+            W<span>.</span>
+        </a>
+
+        <p>
+            © 2026 Wena Rose N. Contiga.
+            All rights reserved.
+        </p>
+
+        <div class="footer-socials">
+
+            <a href="#">
+                <i class="fa-brands fa-facebook-f"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+
+            <a href="#">
+                <i class="fa-brands fa-github"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================================================
+     IMAGE MODAL
+========================================================= -->
+
+<div
+    class="image-modal"
+    id="imageModal"
+>
+
+    <button
+        class="modal-close"
+        id="modalClose"
+        aria-label="Close image"
+    >
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="modal-content">
+
+        <img
+            id="modalImage"
+            src=""
+            alt=""
+        >
+
+        <h3 id="modalTitle"></h3>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     BACK TO TOP
+========================================================= -->
+
+<button
+    class="back-to-top"
+    id="backToTop"
+    aria-label="Back to top"
+>
+
+    <i class="fa-solid fa-arrow-up"></i>
+
+</button>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js"></script>
 
 </body>
 </html>
