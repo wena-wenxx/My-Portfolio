@@ -1,241 +1,227 @@
-document.addEventListener('DOMContentLoaded', function () {
-    initTypewriter();
-    initThemeToggle();
-    initMobileMenu();
-    initScrollAnimations();
-    initSkillBars();
-    initContactForm();
-    initNavigation();
-    initEditAbout();
+/* ==========================================
+   MOBILE MENU
+========================================== */
+
+const mobileMenu = document.getElementById("mobileMenu");
+const navLinks = document.getElementById("navLinks");
+
+if (mobileMenu && navLinks) {
+
+    mobileMenu.addEventListener("click", () => {
+
+        navLinks.classList.toggle("active");
+
+        const icon = mobileMenu.querySelector("i");
+
+        if (navLinks.classList.contains("active")) {
+
+            icon.classList.remove("fa-bars");
+            icon.classList.add("fa-times");
+
+        } else {
+
+            icon.classList.remove("fa-times");
+            icon.classList.add("fa-bars");
+
+        }
+
+    });
+
+}
+
+
+/* ==========================================
+   CLOSE MOBILE MENU WHEN LINK IS CLICKED
+========================================== */
+
+document.querySelectorAll(".nav-link").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        if (navLinks) {
+            navLinks.classList.remove("active");
+        }
+
+        if (mobileMenu) {
+
+            const icon = mobileMenu.querySelector("i");
+
+            icon.classList.remove("fa-times");
+            icon.classList.add("fa-bars");
+
+        }
+
+    });
+
 });
 
-function initTypewriter() {
-    const nameElement = document.getElementById('typewriter-name');
-    const nameText = "Wena Rose N. Contiga";
-    let i = 0;
 
-    nameElement.innerHTML = '';
+/* ==========================================
+   THEME TOGGLE
+========================================== */
 
-    function typeWriter() {
-        if (i < nameText.length) {
-            nameElement.innerHTML += nameText.charAt(i);
-            i++;
-            setTimeout(typeWriter, 100);
+const themeToggle = document.getElementById("themeToggle");
+
+if (themeToggle) {
+
+    themeToggle.addEventListener("click", () => {
+
+        document.body.classList.toggle("light-theme");
+
+        const icon = themeToggle.querySelector("i");
+
+        if (document.body.classList.contains("light-theme")) {
+
+            icon.classList.remove("fa-sun");
+            icon.classList.add("fa-moon");
+
+            localStorage.setItem("theme", "light");
+
         } else {
-            const cursor = document.createElement('span');
-            cursor.className = 'typewriter-cursor';
-            nameElement.appendChild(cursor);
+
+            icon.classList.remove("fa-moon");
+            icon.classList.add("fa-sun");
+
+            localStorage.setItem("theme", "dark");
+
         }
+
+    });
+
+}
+
+
+/* ==========================================
+   LOAD SAVED THEME
+========================================== */
+
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "light") {
+
+    document.body.classList.add("light-theme");
+
+    if (themeToggle) {
+
+        const icon = themeToggle.querySelector("i");
+
+        icon.classList.remove("fa-sun");
+        icon.classList.add("fa-moon");
+
     }
 
-    setTimeout(typeWriter, 500);
 }
 
-function initThemeToggle() {
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = themeToggle.querySelector('i');
 
-    const savedTheme = localStorage.getItem('portfolio-theme') || 'dark-theme';
-    document.body.className = savedTheme;
-    updateThemeIcon(savedTheme);
+/* ==========================================
+   CONTACT FORM
+========================================== */
 
-    themeToggle.addEventListener('click', function () {
-        const currentTheme = document.body.classList.contains('dark-theme') ? 'dark-theme' : 'light-theme';
-        const newTheme = currentTheme === 'dark-theme' ? 'light-theme' : 'dark-theme';
+const contactForm = document.getElementById("contactForm");
 
-        document.body.className = newTheme;
-        localStorage.setItem('portfolio-theme', newTheme);
-        updateThemeIcon(newTheme);
+if (contactForm) {
+
+    contactForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name =
+            document.getElementById("name").value.trim();
+
+        const email =
+            document.getElementById("email").value.trim();
+
+        const message =
+            document.getElementById("message").value.trim();
+
+
+        if (!name || !email || !message) {
+
+            alert("Please complete all fields.");
+
+            return;
+
+        }
+
+
+        const subject =
+            encodeURIComponent(
+                "Portfolio Inquiry from " + name
+            );
+
+
+        const body =
+            encodeURIComponent(
+                "Name: " +
+                name +
+                "\n\nEmail: " +
+                email +
+                "\n\nMessage:\n" +
+                message
+            );
+
+
+        window.location.href =
+            "mailto:wenanacontiga@gmail.com" +
+            "?subject=" +
+            subject +
+            "&body=" +
+            body;
+
     });
 
-    function updateThemeIcon(theme) {
-        if (theme === 'dark-theme') {
-            themeIcon.className = 'fas fa-sun';
-        } else {
-            themeIcon.className = 'fas fa-moon';
-        }
-    }
 }
 
-function initMobileMenu() {
-    const mobileMenuIcon = document.getElementById('mobileMenu');
-    const navLinks = document.querySelector('.nav-links');
 
-    mobileMenuIcon.addEventListener('click', function () {
-        navLinks.classList.toggle('mobile-active');
+/* ==========================================
+   ACTIVE NAVIGATION ON SCROLL
+========================================== */
 
-        const icon = mobileMenuIcon.querySelector('i');
-        if (navLinks.classList.contains('mobile-active')) {
-            icon.className = 'fas fa-times';
-        } else {
-            icon.className = 'fas fa-bars';
+const sections =
+    document.querySelectorAll("section[id]");
+
+const navigationLinks =
+    document.querySelectorAll(".nav-link");
+
+
+window.addEventListener("scroll", () => {
+
+    let currentSection = "";
+
+    sections.forEach(section => {
+
+        const sectionTop =
+            section.offsetTop - 120;
+
+        const sectionHeight =
+            section.offsetHeight;
+
+        if (
+            window.scrollY >= sectionTop &&
+            window.scrollY < sectionTop + sectionHeight
+        ) {
+
+            currentSection =
+                section.getAttribute("id");
+
         }
+
     });
 
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', function () {
-            navLinks.classList.remove('mobile-active');
-            mobileMenuIcon.querySelector('i').className = 'fas fa-bars';
-        });
-    });
-}
 
-function initScrollAnimations() {
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
+    navigationLinks.forEach(link => {
 
-    const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('fade-in-visible');
-            }
-        });
-    }, observerOptions);
+        link.classList.remove("active");
 
-    document.querySelectorAll('.section, .project-card, .service-card, .cert-item, .education-item, .experience-item').forEach(el => {
-        el.classList.add('fade-in');
-        observer.observe(el);
+        if (
+            link.getAttribute("href") ===
+            "#" + currentSection
+        ) {
+
+            link.classList.add("active");
+
+        }
+
     });
 
-    const style = document.createElement('style');
-    style.textContent = `
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-        .fade-in-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    `;
-    document.head.appendChild(style);
-}
-
-function initSkillBars() {
-    const skillBars = document.querySelectorAll('.skill-progress');
-
-    const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const skillBar = entry.target;
-                const level = skillBar.getAttribute('data-level');
-                skillBar.style.width = level;
-                observer.unobserve(skillBar);
-            }
-        });
-    }, { threshold: 0.5 });
-
-    skillBars.forEach(bar => {
-        observer.observe(bar);
-    });
-}
-
-function initContactForm() {
-    const contactForm = document.getElementById('contactForm');
-
-    if (contactForm) {
-        contactForm.addEventListener('submit', function (e) {
-            e.preventDefault();
-
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const message = document.getElementById('message').value;
-
-            if (!name || !email || !message) {
-                alert('Please fill in all fields');
-                return;
-            }
-
-            alert(`Thank you, ${name}! Your message has been sent. I'll get back to you soon.`);
-
-            contactForm.reset();
-        });
-    }
-}
-
-function initNavigation() {
-    const sections = document.querySelectorAll('section');
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    window.addEventListener('scroll', function () {
-        let current = '';
-
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-
-            if (pageYOffset >= sectionTop - 200) {
-                current = section.getAttribute('id');
-            }
-        });
-
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${current}`) {
-                link.classList.add('active');
-            }
-        });
-    });
-}
-
-function initEditAbout() {
-    const editBtn = document.getElementById('editAboutBtn');
-    const aboutContent = document.getElementById('aboutContent');
-
-    if (editBtn && aboutContent) {
-        editBtn.addEventListener('click', function () {
-            const currentText = aboutContent.textContent;
-            const newText = prompt('Edit your about section:', currentText);
-
-            if (newText !== null && newText.trim() !== '') {
-                aboutContent.textContent = newText;
-                localStorage.setItem('portfolio-about', newText);
-            }
-        });
-
-        const savedAbout = localStorage.getItem('portfolio-about');
-        if (savedAbout) {
-            aboutContent.textContent = savedAbout;
-        }
-    }
-}
-
-document.head.insertAdjacentHTML('beforeend', `
-    <style>
-        @media (max-width: 768px) {
-            .nav-links {
-                position: fixed;
-                top: 80px;
-                left: 0;
-                width: 100%;
-                background-color: var(--nav-bg);
-                flex-direction: column;
-                padding: 20px;
-                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-                transform: translateY(-100%);
-                opacity: 0;
-                transition: transform 0.3s ease, opacity 0.3s ease;
-                z-index: 999;
-            }
-            
-            .nav-links.mobile-active {
-                transform: translateY(0);
-                opacity: 1;
-            }
-            
-            .nav-link {
-                padding: 15px 0;
-                width: 100%;
-                text-align: center;
-                border-bottom: 1px solid rgba(var(--text-color-rgb), 0.1);
-            }
-            
-            .nav-link:last-child {
-                border-bottom: none;
-            }
-        }
-    </style>
-`);
+});
