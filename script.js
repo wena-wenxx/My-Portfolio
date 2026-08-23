@@ -1,181 +1,103 @@
-/* ==========================================
-   MOBILE MENU
-========================================== */
+/* =========================================================
+   PAGE LOADER
+========================================================= */
 
-const mobileMenu = document.getElementById("mobileMenu");
-const navLinks = document.getElementById("navLinks");
+window.addEventListener("load", () => {
 
-if (mobileMenu && navLinks) {
+    const loader =
+        document.getElementById("loader");
 
-    mobileMenu.addEventListener("click", () => {
+    setTimeout(() => {
 
-        navLinks.classList.toggle("active");
+        loader.classList.add("hidden");
 
-        const icon = mobileMenu.querySelector("i");
-
-        if (navLinks.classList.contains("active")) {
-
-            icon.classList.remove("fa-bars");
-            icon.classList.add("fa-times");
-
-        } else {
-
-            icon.classList.remove("fa-times");
-            icon.classList.add("fa-bars");
-
-        }
-
-    });
-
-}
-
-
-/* ==========================================
-   CLOSE MOBILE MENU WHEN LINK IS CLICKED
-========================================== */
-
-document.querySelectorAll(".nav-link").forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        if (navLinks) {
-            navLinks.classList.remove("active");
-        }
-
-        if (mobileMenu) {
-
-            const icon = mobileMenu.querySelector("i");
-
-            icon.classList.remove("fa-times");
-            icon.classList.add("fa-bars");
-
-        }
-
-    });
+    }, 700);
 
 });
 
 
-/* ==========================================
-   THEME TOGGLE
-========================================== */
+/* =========================================================
+   MOBILE MENU
+========================================================= */
 
-const themeToggle = document.getElementById("themeToggle");
+const menuToggle =
+    document.getElementById("menuToggle");
 
-if (themeToggle) {
-
-    themeToggle.addEventListener("click", () => {
-
-        document.body.classList.toggle("light-theme");
-
-        const icon = themeToggle.querySelector("i");
-
-        if (document.body.classList.contains("light-theme")) {
-
-            icon.classList.remove("fa-sun");
-            icon.classList.add("fa-moon");
-
-            localStorage.setItem("theme", "light");
-
-        } else {
-
-            icon.classList.remove("fa-moon");
-            icon.classList.add("fa-sun");
-
-            localStorage.setItem("theme", "dark");
-
-        }
-
-    });
-
-}
+const navLinks =
+    document.getElementById("navLinks");
 
 
-/* ==========================================
-   LOAD SAVED THEME
-========================================== */
+menuToggle.addEventListener("click", () => {
 
-const savedTheme = localStorage.getItem("theme");
+    navLinks.classList.toggle("open");
 
-if (savedTheme === "light") {
+    const icon =
+        menuToggle.querySelector("i");
 
-    document.body.classList.add("light-theme");
+    if (navLinks.classList.contains("open")) {
 
-    if (themeToggle) {
+        icon.classList.remove("fa-bars");
 
-        const icon = themeToggle.querySelector("i");
+        icon.classList.add("fa-xmark");
 
-        icon.classList.remove("fa-sun");
-        icon.classList.add("fa-moon");
+    } else {
+
+        icon.classList.remove("fa-xmark");
+
+        icon.classList.add("fa-bars");
 
     }
 
-}
+});
 
 
-/* ==========================================
-   CONTACT FORM
-========================================== */
+/* CLOSE MOBILE MENU */
 
-const contactForm = document.getElementById("contactForm");
+document.querySelectorAll(".nav-link")
+    .forEach(link => {
 
-if (contactForm) {
+        link.addEventListener("click", () => {
 
-    contactForm.addEventListener("submit", function(event) {
+            navLinks.classList.remove("open");
 
-        event.preventDefault();
+            const icon =
+                menuToggle.querySelector("i");
 
-        const name =
-            document.getElementById("name").value.trim();
+            icon.classList.remove("fa-xmark");
 
-        const email =
-            document.getElementById("email").value.trim();
+            icon.classList.add("fa-bars");
 
-        const message =
-            document.getElementById("message").value.trim();
-
-
-        if (!name || !email || !message) {
-
-            alert("Please complete all fields.");
-
-            return;
-
-        }
-
-
-        const subject =
-            encodeURIComponent(
-                "Portfolio Inquiry from " + name
-            );
-
-
-        const body =
-            encodeURIComponent(
-                "Name: " +
-                name +
-                "\n\nEmail: " +
-                email +
-                "\n\nMessage:\n" +
-                message
-            );
-
-
-        window.location.href =
-            "mailto:wenanacontiga@gmail.com" +
-            "?subject=" +
-            subject +
-            "&body=" +
-            body;
+        });
 
     });
 
-}
+
+/* =========================================================
+   HEADER SCROLL
+========================================================= */
+
+const header =
+    document.querySelector(".header");
 
 
-/* ==========================================
-   ACTIVE NAVIGATION ON SCROLL
-========================================== */
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 50) {
+
+        header.classList.add("scrolled");
+
+    } else {
+
+        header.classList.remove("scrolled");
+
+    }
+
+});
+
+
+/* =========================================================
+   ACTIVE NAVIGATION
+========================================================= */
 
 const sections =
     document.querySelectorAll("section[id]");
@@ -186,22 +108,23 @@ const navigationLinks =
 
 window.addEventListener("scroll", () => {
 
-    let currentSection = "";
+    let current = "";
 
     sections.forEach(section => {
 
         const sectionTop =
-            section.offsetTop - 120;
+            section.offsetTop - 150;
 
         const sectionHeight =
             section.offsetHeight;
 
         if (
             window.scrollY >= sectionTop &&
-            window.scrollY < sectionTop + sectionHeight
+            window.scrollY <
+            sectionTop + sectionHeight
         ) {
 
-            currentSection =
+            current =
                 section.getAttribute("id");
 
         }
@@ -215,7 +138,7 @@ window.addEventListener("scroll", () => {
 
         if (
             link.getAttribute("href") ===
-            "#" + currentSection
+            "#" + current
         ) {
 
             link.classList.add("active");
@@ -225,3 +148,511 @@ window.addEventListener("scroll", () => {
     });
 
 });
+
+
+/* =========================================================
+   REVEAL ON SCROLL
+========================================================= */
+
+const revealElements =
+    document.querySelectorAll(".reveal");
+
+
+const revealObserver =
+    new IntersectionObserver(
+
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    revealObserver.unobserve(
+                        entry.target
+                    );
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.12
+        }
+
+    );
+
+
+revealElements.forEach(element => {
+
+    revealObserver.observe(element);
+
+});
+
+
+/* =========================================================
+   PORTFOLIO CAROUSEL
+========================================================= */
+
+const carousel =
+    document.getElementById(
+        "portfolioCarousel"
+    );
+
+const prevBtn =
+    document.getElementById(
+        "prevBtn"
+    );
+
+const nextBtn =
+    document.getElementById(
+        "nextBtn"
+    );
+
+const indicators =
+    document.getElementById(
+        "carouselIndicators"
+    );
+
+
+const cards =
+    document.querySelectorAll(
+        ".portfolio-card"
+    );
+
+
+/* CREATE INDICATORS */
+
+cards.forEach((card, index) => {
+
+    const indicator =
+        document.createElement("span");
+
+    if (index === 0) {
+
+        indicator.classList.add("active");
+
+    }
+
+    indicators.appendChild(indicator);
+
+});
+
+
+const indicatorItems =
+    indicators.querySelectorAll("span");
+
+
+function getScrollAmount() {
+
+    const card =
+        cards[0];
+
+    if (!card) return 300;
+
+    const gap = 20;
+
+    return card.offsetWidth + gap;
+
+}
+
+
+nextBtn.addEventListener("click", () => {
+
+    carousel.scrollBy({
+
+        left: getScrollAmount(),
+
+        behavior: "smooth"
+
+    });
+
+});
+
+
+prevBtn.addEventListener("click", () => {
+
+    carousel.scrollBy({
+
+        left: -getScrollAmount(),
+
+        behavior: "smooth"
+
+    });
+
+});
+
+
+/* UPDATE INDICATORS */
+
+carousel.addEventListener(
+    "scroll",
+    () => {
+
+        const position =
+            carousel.scrollLeft;
+
+        const amount =
+            getScrollAmount();
+
+        const index =
+            Math.round(
+                position / amount
+            );
+
+        indicatorItems.forEach(
+            (indicator, i) => {
+
+                indicator.classList.toggle(
+                    "active",
+                    i === index
+                );
+
+            }
+        );
+
+    }
+);
+
+
+/* =========================================================
+   PORTFOLIO FILTER
+========================================================= */
+
+const filterButtons =
+    document.querySelectorAll(
+        ".filter-btn"
+    );
+
+
+filterButtons.forEach(button => {
+
+    button.addEventListener(
+        "click",
+        () => {
+
+            filterButtons.forEach(btn => {
+
+                btn.classList.remove(
+                    "active"
+                );
+
+            });
+
+
+            button.classList.add(
+                "active"
+            );
+
+
+            const filter =
+                button.dataset.filter;
+
+
+            cards.forEach(card => {
+
+                const category =
+                    card.dataset.category;
+
+
+                if (
+                    filter === "all" ||
+                    category === filter
+                ) {
+
+                    card.style.display =
+                        "block";
+
+                } else {
+
+                    card.style.display =
+                        "none";
+
+                }
+
+            });
+
+
+            carousel.scrollTo({
+
+                left: 0,
+
+                behavior: "smooth"
+
+            });
+
+        }
+    );
+
+});
+
+
+/* =========================================================
+   IMAGE MODAL
+========================================================= */
+
+const imageModal =
+    document.getElementById(
+        "imageModal"
+    );
+
+const modalImage =
+    document.getElementById(
+        "modalImage"
+    );
+
+const modalTitle =
+    document.getElementById(
+        "modalTitle"
+    );
+
+const modalClose =
+    document.getElementById(
+        "modalClose"
+    );
+
+
+const imageButtons =
+    document.querySelectorAll(
+        ".view-image"
+    );
+
+
+imageButtons.forEach(button => {
+
+    button.addEventListener(
+        "click",
+        () => {
+
+            const image =
+                button.dataset.image;
+
+            const title =
+                button.dataset.title;
+
+
+            modalImage.src =
+                image;
+
+            modalImage.alt =
+                title;
+
+            modalTitle.textContent =
+                title;
+
+
+            imageModal.classList.add(
+                "active"
+            );
+
+
+            document.body.classList.add(
+                "modal-open"
+            );
+
+        }
+    );
+
+});
+
+
+function closeModal() {
+
+    imageModal.classList.remove(
+        "active"
+    );
+
+    document.body.classList.remove(
+        "modal-open"
+    );
+
+}
+
+
+modalClose.addEventListener(
+    "click",
+    closeModal
+);
+
+
+imageModal.addEventListener(
+    "click",
+    event => {
+
+        if (
+            event.target ===
+            imageModal
+        ) {
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closeModal();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   BACK TO TOP
+========================================================= */
+
+const backToTop =
+    document.getElementById(
+        "backToTop"
+    );
+
+
+window.addEventListener(
+    "scroll",
+    () => {
+
+        if (window.scrollY > 500) {
+
+            backToTop.classList.add(
+                "show"
+            );
+
+        } else {
+
+            backToTop.classList.remove(
+                "show"
+            );
+
+        }
+
+    }
+);
+
+
+backToTop.addEventListener(
+    "click",
+    () => {
+
+        window.scrollTo({
+
+            top: 0,
+
+            behavior: "smooth"
+
+        });
+
+    }
+);
+
+
+/* =========================================================
+   PREVENT BROKEN EMAIL PLACEHOLDER
+=========================================================
+
+   Replace your.email@gmail.com in HTML with your
+   actual professional email.
+========================================================= */
+
+
+/* =========================================================
+   IMAGE CAROUSEL AUTO SCROLL
+========================================================= */
+
+let autoScroll =
+    setInterval(() => {
+
+        if (
+            carousel.scrollLeft +
+            carousel.clientWidth >=
+            carousel.scrollWidth - 10
+        ) {
+
+            carousel.scrollTo({
+
+                left: 0,
+
+                behavior: "smooth"
+
+            });
+
+        } else {
+
+            carousel.scrollBy({
+
+                left: getScrollAmount(),
+
+                behavior: "smooth"
+
+            });
+
+        }
+
+    }, 5000);
+
+
+/* STOP AUTO SCROLL WHEN HOVERED */
+
+carousel.addEventListener(
+    "mouseenter",
+    () => {
+
+        clearInterval(autoScroll);
+
+    }
+);
+
+
+/* RESUME AUTO SCROLL */
+
+carousel.addEventListener(
+    "mouseleave",
+    () => {
+
+        autoScroll =
+            setInterval(() => {
+
+                if (
+                    carousel.scrollLeft +
+                    carousel.clientWidth >=
+                    carousel.scrollWidth - 10
+                ) {
+
+                    carousel.scrollTo({
+
+                        left: 0,
+
+                        behavior: "smooth"
+
+                    });
+
+                } else {
+
+                    carousel.scrollBy({
+
+                        left:
+                            getScrollAmount(),
+
+                        behavior: "smooth"
+
+                    });
+
+                }
+
+            }, 5000);
+
+    }
+);
