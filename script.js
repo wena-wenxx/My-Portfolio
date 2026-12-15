@@ -1,658 +1,103 @@
-/* =========================================================
-   PAGE LOADER
-========================================================= */
+/* ===== EDIT YOUR CONTENT HERE ===== */
+const EMAIL = "your.email@gmail.com"; // change this to your real email
 
-window.addEventListener("load", () => {
+const roles = ["Virtual Assistant", "Digital Content Creator", "Multimedia Editor", "Frontend Developer", "AI Enthusiast"];
 
-    const loader =
-        document.getElementById("loader");
+const skillsVA = [["Administrative Support", 92], ["Data Entry & Organization", 94], ["Communication", 91], ["Online Research", 90], ["Time Management", 93]];
+const skillsTech = [["Digital Content Creation", 90], ["Image & Multimedia Editing", 88], ["AI-Assisted Editing", 87], ["Frontend Development", 86], ["GHL Basics & Automations", 78]];
 
-    setTimeout(() => {
+const certs = [
+  ["Microsoft AI Course (Azure AI Fundamentals)", "TESDA • July 2025"],
+  ["Introduction to SQL", "SoloLearn • February 2025"],
+  ["Developing Sites for the Web", "IBM SkillsBuild"],
+  ["Web Development Basics", "IBM SkillsBuild"],
+  ["Introduction to HTML and CSS", "IBM SkillsBuild"],
+  ["Introduction to HTML", "SoloLearn"],
+  ["Introduction to CSS", "SoloLearn"],
+  ["Introduction to JavaScript", "SoloLearn"]
+];
 
-        loader.classList.add("hidden");
+// To add a project, copy one line and change the text. link can be "" if you have none.
+const projects = [
+  { name: "SAFE-T Alert System", desc: "Write a short description of what this project does and what you built.", tags: ["HTML", "CSS", "JavaScript"], link: "https://github.com/wena-wenxx" }
+];
 
-    }, 700);
+const galleryCount = 17; // images ss2.png ... ss18.png
+/* ================================== */
 
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+// Build sections from data
+const bars = (id, list) => $(id).innerHTML = list.map(([n, v]) =>
+  `<div class="bar" style="--w:${v}%"><b><span>${n}</span><span>${v}%</span></b><i></i></div>`).join("");
+bars("#bars-va", skillsVA); bars("#bars-tech", skillsTech);
+
+$("#certs").innerHTML = certs.map(([n, s]) =>
+  `<article class="card cert reveal"><b>✓</b><div><h3>${n}</h3><p>${s}</p></div></article>`).join("");
+
+$("#project-list").innerHTML = projects.map(p =>
+  `<article class="card reveal"><small>Project</small><h3>${p.name}</h3><p>${p.desc}</p>
+   <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>
+   ${p.link ? `<p><a href="${p.link}" target="_blank" rel="noopener">View project</a></p>` : ""}</article>`).join("");
+
+$("#gallery-grid").innerHTML = Array.from({ length: galleryCount }, (_, i) =>
+  `<img class="reveal" loading="lazy" src="ss${i + 2}.png" alt="Creative edit ${i + 1}">`).join("");
+
+// Typewriter
+let r = 0, c = 0, del = false;
+(function type() {
+  const word = roles[r];
+  $("#typed").textContent = word.slice(0, c);
+  if (!del && c === word.length) { del = true; return setTimeout(type, 1400); }
+  if (del && c === 0) { del = false; r = (r + 1) % roles.length; }
+  c += del ? -1 : 1;
+  setTimeout(type, del ? 40 : 80);
+})();
+
+// Scroll reveal, skill bars and counters
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in");
+  if (e.target.classList.contains("bar")) e.target.classList.add("go");
+  $$("[data-count]", e.target).forEach(n => {
+    const end = +n.dataset.count; let v = 0;
+    const t = setInterval(() => { n.textContent = ++v; if (v >= end) clearInterval(t); }, 1000 / end + 30);
+  });
+  io.unobserve(e.target);
+}), { threshold: .15 });
+$$(".reveal, .bar").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + "ms"; io.observe(el); });
+
+// Progress bar, back-to-top, active link
+const secs = $$("main section[id]"), links = $$(".links a");
+addEventListener("scroll", () => {
+  const h = document.documentElement;
+  $("#progress").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 + "%";
+  $("#top").classList.toggle("show", h.scrollTop > 600);
+  const cur = secs.filter(s => s.getBoundingClientRect().top < 120).pop();
+  links.forEach(a => a.classList.toggle("on", cur && a.getAttribute("href") === "#" + cur.id));
+}, { passive: true });
+$("#top").onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+
+// Mobile menu
+const burger = $(".burger"), menu = $(".links");
+burger.onclick = () => burger.setAttribute("aria-expanded", menu.classList.toggle("open"));
+links.forEach(a => a.addEventListener("click", () => menu.classList.remove("open")));
+
+// Lightbox
+const lb = $("#lightbox");
+$("#gallery-grid").addEventListener("click", e => {
+  if (e.target.tagName !== "IMG") return;
+  $("img", lb).src = e.target.src; lb.hidden = false;
 });
+lb.onclick = () => lb.hidden = true;
+addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; });
 
-
-/* =========================================================
-   MOBILE MENU
-========================================================= */
-
-const menuToggle =
-    document.getElementById("menuToggle");
-
-const navLinks =
-    document.getElementById("navLinks");
-
-
-menuToggle.addEventListener("click", () => {
-
-    navLinks.classList.toggle("open");
-
-    const icon =
-        menuToggle.querySelector("i");
-
-    if (navLinks.classList.contains("open")) {
-
-        icon.classList.remove("fa-bars");
-
-        icon.classList.add("fa-xmark");
-
-    } else {
-
-        icon.classList.remove("fa-xmark");
-
-        icon.classList.add("fa-bars");
-
-    }
-
+// Contact form opens the visitor's email app
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, body = `${f.msg.value}\n\nFrom: ${f.name.value} (${f.email.value})`;
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Portfolio message from " + f.name.value)}&body=${encodeURIComponent(body)}`;
+  $("#note").textContent = "Opening your email app...";
+  f.reset();
 });
-
-
-/* CLOSE MOBILE MENU */
-
-document.querySelectorAll(".nav-link")
-    .forEach(link => {
-
-        link.addEventListener("click", () => {
-
-            navLinks.classList.remove("open");
-
-            const icon =
-                menuToggle.querySelector("i");
-
-            icon.classList.remove("fa-xmark");
-
-            icon.classList.add("fa-bars");
-
-        });
-
-    });
-
-
-/* =========================================================
-   HEADER SCROLL
-========================================================= */
-
-const header =
-    document.querySelector(".header");
-
-
-window.addEventListener("scroll", () => {
-
-    if (window.scrollY > 50) {
-
-        header.classList.add("scrolled");
-
-    } else {
-
-        header.classList.remove("scrolled");
-
-    }
-
-});
-
-
-/* =========================================================
-   ACTIVE NAVIGATION
-========================================================= */
-
-const sections =
-    document.querySelectorAll("section[id]");
-
-const navigationLinks =
-    document.querySelectorAll(".nav-link");
-
-
-window.addEventListener("scroll", () => {
-
-    let current = "";
-
-    sections.forEach(section => {
-
-        const sectionTop =
-            section.offsetTop - 150;
-
-        const sectionHeight =
-            section.offsetHeight;
-
-        if (
-            window.scrollY >= sectionTop &&
-            window.scrollY <
-            sectionTop + sectionHeight
-        ) {
-
-            current =
-                section.getAttribute("id");
-
-        }
-
-    });
-
-
-    navigationLinks.forEach(link => {
-
-        link.classList.remove("active");
-
-        if (
-            link.getAttribute("href") ===
-            "#" + current
-        ) {
-
-            link.classList.add("active");
-
-        }
-
-    });
-
-});
-
-
-/* =========================================================
-   REVEAL ON SCROLL
-========================================================= */
-
-const revealElements =
-    document.querySelectorAll(".reveal");
-
-
-const revealObserver =
-    new IntersectionObserver(
-
-        entries => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    entry.target.classList.add("visible");
-
-                    revealObserver.unobserve(
-                        entry.target
-                    );
-
-                }
-
-            });
-
-        },
-
-        {
-            threshold: 0.12
-        }
-
-    );
-
-
-revealElements.forEach(element => {
-
-    revealObserver.observe(element);
-
-});
-
-
-/* =========================================================
-   PORTFOLIO CAROUSEL
-========================================================= */
-
-const carousel =
-    document.getElementById(
-        "portfolioCarousel"
-    );
-
-const prevBtn =
-    document.getElementById(
-        "prevBtn"
-    );
-
-const nextBtn =
-    document.getElementById(
-        "nextBtn"
-    );
-
-const indicators =
-    document.getElementById(
-        "carouselIndicators"
-    );
-
-
-const cards =
-    document.querySelectorAll(
-        ".portfolio-card"
-    );
-
-
-/* CREATE INDICATORS */
-
-cards.forEach((card, index) => {
-
-    const indicator =
-        document.createElement("span");
-
-    if (index === 0) {
-
-        indicator.classList.add("active");
-
-    }
-
-    indicators.appendChild(indicator);
-
-});
-
-
-const indicatorItems =
-    indicators.querySelectorAll("span");
-
-
-function getScrollAmount() {
-
-    const card =
-        cards[0];
-
-    if (!card) return 300;
-
-    const gap = 20;
-
-    return card.offsetWidth + gap;
-
-}
-
-
-nextBtn.addEventListener("click", () => {
-
-    carousel.scrollBy({
-
-        left: getScrollAmount(),
-
-        behavior: "smooth"
-
-    });
-
-});
-
-
-prevBtn.addEventListener("click", () => {
-
-    carousel.scrollBy({
-
-        left: -getScrollAmount(),
-
-        behavior: "smooth"
-
-    });
-
-});
-
-
-/* UPDATE INDICATORS */
-
-carousel.addEventListener(
-    "scroll",
-    () => {
-
-        const position =
-            carousel.scrollLeft;
-
-        const amount =
-            getScrollAmount();
-
-        const index =
-            Math.round(
-                position / amount
-            );
-
-        indicatorItems.forEach(
-            (indicator, i) => {
-
-                indicator.classList.toggle(
-                    "active",
-                    i === index
-                );
-
-            }
-        );
-
-    }
-);
-
-
-/* =========================================================
-   PORTFOLIO FILTER
-========================================================= */
-
-const filterButtons =
-    document.querySelectorAll(
-        ".filter-btn"
-    );
-
-
-filterButtons.forEach(button => {
-
-    button.addEventListener(
-        "click",
-        () => {
-
-            filterButtons.forEach(btn => {
-
-                btn.classList.remove(
-                    "active"
-                );
-
-            });
-
-
-            button.classList.add(
-                "active"
-            );
-
-
-            const filter =
-                button.dataset.filter;
-
-
-            cards.forEach(card => {
-
-                const category =
-                    card.dataset.category;
-
-
-                if (
-                    filter === "all" ||
-                    category === filter
-                ) {
-
-                    card.style.display =
-                        "block";
-
-                } else {
-
-                    card.style.display =
-                        "none";
-
-                }
-
-            });
-
-
-            carousel.scrollTo({
-
-                left: 0,
-
-                behavior: "smooth"
-
-            });
-
-        }
-    );
-
-});
-
-
-/* =========================================================
-   IMAGE MODAL
-========================================================= */
-
-const imageModal =
-    document.getElementById(
-        "imageModal"
-    );
-
-const modalImage =
-    document.getElementById(
-        "modalImage"
-    );
-
-const modalTitle =
-    document.getElementById(
-        "modalTitle"
-    );
-
-const modalClose =
-    document.getElementById(
-        "modalClose"
-    );
-
-
-const imageButtons =
-    document.querySelectorAll(
-        ".view-image"
-    );
-
-
-imageButtons.forEach(button => {
-
-    button.addEventListener(
-        "click",
-        () => {
-
-            const image =
-                button.dataset.image;
-
-            const title =
-                button.dataset.title;
-
-
-            modalImage.src =
-                image;
-
-            modalImage.alt =
-                title;
-
-            modalTitle.textContent =
-                title;
-
-
-            imageModal.classList.add(
-                "active"
-            );
-
-
-            document.body.classList.add(
-                "modal-open"
-            );
-
-        }
-    );
-
-});
-
-
-function closeModal() {
-
-    imageModal.classList.remove(
-        "active"
-    );
-
-    document.body.classList.remove(
-        "modal-open"
-    );
-
-}
-
-
-modalClose.addEventListener(
-    "click",
-    closeModal
-);
-
-
-imageModal.addEventListener(
-    "click",
-    event => {
-
-        if (
-            event.target ===
-            imageModal
-        ) {
-
-            closeModal();
-
-        }
-
-    }
-);
-
-
-document.addEventListener(
-    "keydown",
-    event => {
-
-        if (
-            event.key === "Escape"
-        ) {
-
-            closeModal();
-
-        }
-
-    }
-);
-
-
-/* =========================================================
-   BACK TO TOP
-========================================================= */
-
-const backToTop =
-    document.getElementById(
-        "backToTop"
-    );
-
-
-window.addEventListener(
-    "scroll",
-    () => {
-
-        if (window.scrollY > 500) {
-
-            backToTop.classList.add(
-                "show"
-            );
-
-        } else {
-
-            backToTop.classList.remove(
-                "show"
-            );
-
-        }
-
-    }
-);
-
-
-backToTop.addEventListener(
-    "click",
-    () => {
-
-        window.scrollTo({
-
-            top: 0,
-
-            behavior: "smooth"
-
-        });
-
-    }
-);
-
-
-/* =========================================================
-   PREVENT BROKEN EMAIL PLACEHOLDER
-=========================================================
-
-   Replace your.email@gmail.com in HTML with your
-   actual professional email.
-========================================================= */
-
-
-/* =========================================================
-   IMAGE CAROUSEL AUTO SCROLL
-========================================================= */
-
-let autoScroll =
-    setInterval(() => {
-
-        if (
-            carousel.scrollLeft +
-            carousel.clientWidth >=
-            carousel.scrollWidth - 10
-        ) {
-
-            carousel.scrollTo({
-
-                left: 0,
-
-                behavior: "smooth"
-
-            });
-
-        } else {
-
-            carousel.scrollBy({
-
-                left: getScrollAmount(),
-
-                behavior: "smooth"
-
-            });
-
-        }
-
-    }, 5000);
-
-
-/* STOP AUTO SCROLL WHEN HOVERED */
-
-carousel.addEventListener(
-    "mouseenter",
-    () => {
-
-        clearInterval(autoScroll);
-
-    }
-);
-
-
-/* RESUME AUTO SCROLL */
-
-carousel.addEventListener(
-    "mouseleave",
-    () => {
-
-        autoScroll =
-            setInterval(() => {
-
-                if (
-                    carousel.scrollLeft +
-                    carousel.clientWidth >=
-                    carousel.scrollWidth - 10
-                ) {
-
-                    carousel.scrollTo({
-
-                        left: 0,
-
-                        behavior: "smooth"
-
-                    });
-
-                } else {
-
-                    carousel.scrollBy({
-
-                        left:
-                            getScrollAmount(),
-
-                        behavior: "smooth"
-
-                    });
-
-                }
-
-            }, 5000);
-
-    }
-);
